@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.0](https://github.com/sous-chefs/prometheus/compare/v1.0.0...v1.1.0) (2026-12-23)
+
+
+### Features
+
+* manage Prometheus scrape policy and job lifecycle ([#50](https://github.com/sous-chefs/prometheus/issues/50)) ([5e7f79d](https://github.com/sous-chefs/prometheus/commit/5e7f79d5e9aa82d3e9cecec7c1e7e941ec9fc368))
+
 ## [1.0.0](https://github.com/sous-chefs/prometheus/compare/v0.7.6...v1.0.0) (2026-04-29)
 
 
