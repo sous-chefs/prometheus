@@ -32,6 +32,8 @@ action :create do
         jobs: {},
         rule_filenames: config_resource.rule_filenames
       )
+      action :nothing
+      delayed_action :create
       not_if { config_resource.allow_external_config }
     end
   end

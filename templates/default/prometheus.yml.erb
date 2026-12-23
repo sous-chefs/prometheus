@@ -1,33 +1,15 @@
-# Global default settings.
-global:
-  <% @global_config.each do |k,v| %>
-  <%=k%>: "<%=v%>"
-  <% end %>
+<%
+require 'yaml'
+require 'json'
 
-scrape_configs:
-<% @jobs.each do |name, job| %>
-- job_name: "<%= name %>"
-  <% if job['scrape_interval'] %>
-  scrape_interval: "<%= job['scrape_interval'] %>"
-  <% end %>
-  <% if job['scrape_timeout'] %>
-  scrape_timeout: "<%= job['scrape_timeout'] %>"
-  <% end %>
-  metrics_path: "<%= job['metrics_path'] %>"
-  static_configs:
-    - targets: <%=  Array(job['target']) %>
-    <%if job['labels'] %>
-      labels:
-      <% job['labels'].each do |label,label_config| %>
-        <%=label%>: <%=label_config%>
-      <%end%>
-    <%end%>
-
-  <% end %>
-
-<% if @rule_filenames %>
-rule_files:
-<% @rule_filenames.each do |filename| %>
-  - <%= filename %>
-<% end %>
-<% end %>
+scrapes = @jobs.map do |name, job|
+  group = { 'targets' => Array(job['target']) }
+  group['labels'] = job['labels'].transform_values(&:to_s) if job['labels']
+  options = job.reject { |key, _| %w(target labels).include?(key) }
+  { 'job_name' => name }.merge(options, 'static_configs' => [group])
+end
+config = { 'global' => @global_config, 'scrape_configs' => scrapes }
+config['rule_files'] = @rule_filenames if @rule_filenames
+# Normalise Chef collections and symbol keys before emitting plain YAML.
+-%>
+<%= YAML.dump(JSON.parse(JSON.generate(config))) -%>
