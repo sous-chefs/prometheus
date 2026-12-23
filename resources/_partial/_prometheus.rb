@@ -65,7 +65,6 @@ property :cli_options, Hash, default: lazy {
     'storage.tsdb.path' => storage_path,
     'storage.tsdb.retention.time' => '15d',
     'web.listen-address' => ':9090',
-    'web.telemetry-path' => '/metrics',
   }
 }
 property :cli_flags, Array, default: ['web.enable-lifecycle']

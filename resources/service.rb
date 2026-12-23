@@ -13,6 +13,12 @@ action_class do
 end
 
 action :create do
+  # Flush accumulated jobs before starting a new service.
+  with_run_context :root do
+    config = find_resource(:template, new_resource.config_file)
+    config.run_action(:create) if config && config.variables.key?(:jobs)
+  end
+
   systemd_unit 'prometheus.service' do
     content prometheus_unit_content(new_resource)
     action [:create, :enable, :start]
